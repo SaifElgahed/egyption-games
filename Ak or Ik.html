@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ak or Ik</title>
+<meta name="claude:search" content="A small Egyptian Arabic game about talking to a man or a woman: choose between the -ak and -ik forms of your father, your mother, your brother and your sister. Eight quick rounds with illustrated characters, a teal and pink split design, streaks and a result card. Also called a gender endings quiz or language mini game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cairo:wght@600;800&display=swap">
+<style>
+/* Layout: one 440px column. A diagonal teal | pink split is the identity: teal = talking to him (-ak), pink = talking to her (-ik).
+   Colour tokens come from the slide's own teal and magenta. Type: Outfit for Latin, Cairo for Arabic. */
+:root{
+  --teal:#12A0A6; --teal-d:#0B6B73; --teal-t:#0B7F86; --teal-soft:#D5F3F1;
+  --pink:#E8397B; --pink-d:#B8195A; --pink-t:#C9215F; --pink-soft:#FFDCE9;
+  --ink:#1E2A3C; --muted:#5E6C80; --bg1:#E2F6F4; --bg2:#FFF8F2; --bg3:#FFE3EE; --card:#FFFFFF; --line:#E3E8EF;
+  --good:#16A672; --bad:#E5484D; --shadow:0 12px 34px rgba(30,42,60,.12);
+  --display:"Outfit","Trebuchet MS",system-ui,sans-serif; --arabic:"Cairo","Noto Naskh Arabic","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --teal-t:#5FE0E3; --teal-soft:#0F3A3E; --pink-t:#FF8DB7; --pink-soft:#46172F;
+  --ink:#F2F6FA; --muted:#A8B6C8; --bg1:#0E2A30; --bg2:#101B29; --bg3:#34132A; --card:#182739; --line:#2A3B50; --shadow:0 12px 34px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --teal-t:#5FE0E3; --teal-soft:#0F3A3E; --pink-t:#FF8DB7; --pink-soft:#46172F;
+  --ink:#F2F6FA; --muted:#A8B6C8; --bg1:#0E2A30; --bg2:#101B29; --bg3:#34132A; --card:#182739; --line:#2A3B50; --shadow:0 12px 34px rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg2);color:var(--ink);font:500 16px/1.45 var(--display);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(100deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%)}
+.wrap{max-width:440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 44px}
+.ar{font-family:var(--arabic);font-weight:800;direction:rtl;unicode-bidi:isolate;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 38px;border-radius:999px;background:linear-gradient(100deg,var(--teal),var(--pink));color:#fff;font-weight:700;font-size:1.1rem;box-shadow:0 10px 24px rgba(232,57,123,.28);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(1px)}
+.btn.soft{background:var(--card);color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.btn.sm{padding:9px 20px;font-size:.95rem}
+
+/* home */
+.banner{border-radius:30px;overflow:hidden;box-shadow:var(--shadow);line-height:0}
+.banner svg{width:100%;height:auto;display:block}
+.hero{text-align:center;padding:22px 6px 0}
+.hero h1{margin:0;font-size:3.1rem;line-height:1;font-weight:800;letter-spacing:-1.5px}
+.hero h1 .a{color:var(--teal-t)} .hero h1 .i{color:var(--pink-t)}
+.hero p{margin:10px auto 0;max-width:30ch;color:var(--muted);font-size:1.1rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.duo div{padding:14px;border-radius:20px;text-align:center}
+.duo .m{background:var(--teal-soft)} .duo .f{background:var(--pink-soft)}
+.duo b{display:block;font-size:1.5rem;line-height:1.1}
+.duo .m b{color:var(--teal-t)} .duo .f b{color:var(--pink-t)}
+.duo small{color:var(--muted)}
+.duo .ar{display:block;font-size:1.35rem;margin-top:4px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:24px;color:var(--muted);font-size:.92rem}
+
+/* play */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dots{flex:1;display:flex;gap:5px}
+.dots i{flex:1;height:8px;border-radius:5px;background:var(--line)}
+.dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)} .dots i.now{background:var(--ink);opacity:.55}
+.streak{flex:none;padding:4px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.streak.hot{background:linear-gradient(100deg,var(--teal),var(--pink));color:#fff;border-color:transparent;animation:pop .4s}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:20px;border:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:14px}
+.face{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 3px var(--line),0 6px 16px rgba(30,42,60,.18);animation:bob 3s ease-in-out infinite}
+.face svg{width:100%;height:100%;display:block}
+.who b{display:block;font-size:1.25rem;line-height:1.1}
+.who small{color:var(--muted)}
+.bubble{margin:16px 0 0;padding:14px 18px;border-radius:22px 22px 22px 6px;background:var(--ink);color:var(--card);font-size:1.12rem;line-height:1.55}
+.bubble .cue{display:block;margin-top:6px;font-size:.82rem;opacity:.7;font-style:italic}
+.blank{display:inline-block;min-width:4.2em;padding:0 10px;margin:0 3px;border-radius:10px;border-bottom:2.5px dashed currentColor;text-align:center;font-family:var(--arabic);font-weight:800;font-size:1.3em;line-height:1.5;opacity:.9}
+.blank.good{background:rgba(22,166,114,.35);border-bottom:2.5px solid var(--good);animation:pop .35s}
+.blank.bad{background:rgba(229,72,77,.35);border-bottom:2.5px solid var(--bad);animation:shake .35s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:0;padding:14px 8px 12px;border-radius:22px;background:var(--card);border:2px solid var(--line);transition:transform .12s,border-color .12s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ink)}
+.opt .ar{font-size:2.1rem}
+.opt small{font-size:.95rem;color:var(--muted);font-weight:600}
+.opt small u{text-decoration:none;font-weight:800}
+.opt.m.shown{background:var(--teal-soft);border-color:var(--teal)} .opt.f.shown{background:var(--pink-soft);border-color:var(--pink)}
+.opt.m.shown small u{color:var(--teal-t);border-bottom:2.5px solid var(--teal)} .opt.f.shown small u{color:var(--pink-t);border-bottom:2.5px solid var(--pink)}
+.opt.right{box-shadow:0 0 0 3px var(--good)} .opt.wrong{box-shadow:0 0 0 3px var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+.tag{display:inline-block;margin-top:6px;padding:1px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.opt.m .tag{background:var(--teal);color:#fff} .opt.f .tag{background:var(--pink);color:#fff}
+.react{display:flex;align-items:flex-end;gap:10px;margin-top:16px;animation:rise .3s ease-out}
+.react .face{width:40px;height:40px;border-width:2px;box-shadow:none;animation:none}
+.react .b{padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--teal-soft);font-weight:500}
+.react.f .b{background:var(--pink-soft)}
+.note{margin-top:14px;padding:16px 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);animation:rise .3s ease-out}
+.note h3{margin:0;font-size:1.15rem}
+.note p{margin:4px 0 0;color:var(--muted)}
+.note .row2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note .said{font-weight:700;display:flex;align-items:center;gap:8px}
+.note .said .ar{font-size:1.4rem}
+
+/* end */
+.end{text-align:center}
+.card.endc{padding:26px 18px}
+.cap{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rank{margin:6px 0 0;font-size:2.3rem;line-height:1.05;font-weight:800;background:linear-gradient(100deg,var(--teal-t),var(--pink-t));-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.big{display:flex;justify-content:center;gap:28px;margin:14px 0;font-variant-numeric:tabular-nums}
+.big b{display:block;font-size:1.9rem;line-height:1;font-weight:800}.big small{color:var(--muted)}
+.matrix{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:16px 0 4px;text-align:center;font-size:.9rem}
+.matrix .h{padding:6px;border-radius:12px;color:#fff;font-weight:700}
+.matrix .h.m{background:var(--teal)} .matrix .h.f{background:var(--pink)} .matrix .h.e{background:var(--ink);color:var(--card)}
+.matrix .c{padding:8px 4px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.matrix .c.m{background:var(--teal-soft)} .matrix .c.f{background:var(--pink-soft)} .matrix .c.e{background:var(--bg2);border:1px solid var(--line)}
+.matrix .c .ar{font-size:1.15rem;line-height:1.4}
+.matrix .c small{color:var(--muted)}
+.matrix .c.miss{box-shadow:0 0 0 2.5px var(--bad)}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hint{color:var(--muted);font-size:.86rem;margin-top:8px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap" id="app"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const pick1 = a => a[Math.floor(Math.random()*a.length)];
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+const ar = t => `<span class="ar" lang="ar" dir="rtl">${t}</span>`;
+const canSpeak = 'speechSynthesis' in window;
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='ar-EG'; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+
+/* ---------- illustrated avatars ---------- */
+const INK = '#1E2A3C';
+const LOOK = {
+  brother:{skin:'#C98F63',top:'#FFD27A',hair:'#241410'}, dad:{skin:'#DFA578',top:'#6EC5FF',hair:'#3B2417'}, husband:{skin:'#B9825A',top:'#2DBE8F',hair:'#1A1210'},
+  sister:{skin:'#F5D0B0',top:'#B69CFF',hair:'#7A3B1E'}, wife:{skin:'#D9A57A',top:'#FF7FA6',hair:'#1F1410'}, mom:{skin:'#F2C6A0',top:'#FF7FA6',scarf:'#6FE3CF'}
+};
+function avatar(kind, attrs=''){
+  const L = LOOK[kind]; let behind='', front='';
+  const fringe = c => `<path d="M27 54 Q28 29 50 29 Q72 29 73 54 Q62 41 50 42 Q38 41 27 54Z" fill="${c}"/>`;
+  const short  = c => `<path d="M26 54 Q22 27 52 27 Q78 27 74 54 Q67 40 56 44 Q40 35 26 54Z" fill="${c}"/>`;
+  if (kind==='mom'){ behind = `<path d="M50 19 C21 19 19 52 21 70 C23 88 77 88 79 70 C81 52 79 19 50 19Z" fill="${L.scarf}"/>`;
+    front = `<path d="M24 58 Q23 21 50 21 Q77 21 76 58 Q70 42 50 41 Q30 42 24 58Z" fill="${L.scarf}"/><circle cx="68" cy="34" r="5" fill="#FFD27A"/>`; }
+  if (kind==='dad'){ front = short(L.hair)+`<g fill="none" stroke="${INK}" stroke-width="2.4"><circle cx="42" cy="58" r="7"/><circle cx="58" cy="58" r="7"/><path d="M49 58h2"/></g>`; }
+  if (kind==='brother'){ front = [[33,40],[43,32],[57,32],[67,40],[50,36]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${L.hair}"/>`).join(''); }
+  if (kind==='husband'){ front = short(L.hair)+`<path d="M29 63 Q31 87 50 87 Q69 87 71 63 Q62 76 50 76 Q38 76 29 63Z" fill="${L.hair}"/>`; }
+  if (kind==='sister'){ behind = `<rect x="21" y="25" width="58" height="66" rx="28" fill="${L.hair}"/>`;
+    front = fringe(L.hair)+`<circle cx="26" cy="66" r="3.4" fill="#FFD27A"/><circle cx="74" cy="66" r="3.4" fill="#FFD27A"/><g transform="translate(68 31)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" fill="#FF7FA6" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="3.5" fill="#FFD27A" stroke="${INK}" stroke-width="2"/></g>`; }
+  if (kind==='wife'){ behind = `<circle cx="50" cy="20" r="12" fill="${L.hair}"/>`;
+    front = fringe(L.hair)+`<circle cx="26" cy="66" r="3.4" fill="#FFD27A"/><circle cx="74" cy="66" r="3.4" fill="#FFD27A"/><g transform="translate(68 36)" fill="#FFD27A" stroke="${INK}" stroke-width="1.6"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="0" r="4"/><circle cx="0" cy="5" r="4"/><circle cx="-5" cy="0" r="4"/><circle r="3" fill="#FF7FA6"/></g>`; }
+  const strokeIt = s => s.replace(/<(path|circle|rect)(?![^>]*stroke)/g,'<$1 stroke="'+INK+'" stroke-width="2.5"');
+  return `<svg viewBox="0 0 100 100" ${attrs} aria-hidden="true"><path d="M16 100 Q16 82 50 82 Q84 82 84 100Z" fill="${L.top}" stroke="${INK}" stroke-width="2.5"/>${strokeIt(behind)}
+    <circle cx="50" cy="58" r="25" fill="${L.skin}" stroke="${INK}" stroke-width="2.5"/>
+    <circle cx="36" cy="64" r="4.5" fill="#FF7BAC" opacity=".5"/><circle cx="64" cy="64" r="4.5" fill="#FF7BAC" opacity=".5"/>
+    <circle cx="42" cy="58" r="3" fill="${INK}"/><circle cx="58" cy="58" r="3" fill="${INK}"/><circle cx="43" cy="57" r="1" fill="#fff"/><circle cx="59" cy="57" r="1" fill="#fff"/>
+    <path d="M43 67 Q50 74 57 67" stroke="${kind==='husband'?'#fff':INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${strokeIt(front)}</svg>`;
+}
+
+/* ---------- people & content (from the slide) ---------- */
+const MEN   = [{n:'Karim',k:'brother',bg:'#BFEDEA'},{n:'Youssef',k:'dad',bg:'#CFE9FF'},{n:'Omar',k:'husband',bg:'#C8F2DD'},{n:'Hady',k:'brother',bg:'#FFE9B8'}];
+const WOMEN = [{n:'Nour',k:'sister',bg:'#FFD3E3'},{n:'Salma',k:'wife',bg:'#FFE0D0'},{n:'Mariam',k:'mom',bg:'#D9D0FF'},{n:'Jana',k:'sister',bg:'#FFC9DD'}];
+const WORDS = [
+  { en:'your father',  text:'Say hi to {} for me! 👋',          m:{ar:'بابك',   s:'Baba',  e:'k'},  f:{ar:'باباكي', s:'Baba',  e:'ki'}, vowel:true },
+  { en:'your mother',  text:'Did {} like the flowers? 💐',       m:{ar:'مامتك',  s:'Mamt',  e:'ak'}, f:{ar:'مامتِك', s:'Mamt',  e:'ik'} },
+  { en:'your brother', text:'Is {} coming to the party? 🎉',     m:{ar:'أخوك',   s:'Akhu',  e:'k'},  f:{ar:'أخوكي',  s:'Akhu',  e:'ki'}, vowel:true },
+  { en:'your sister',  text:'Where did {} get that bag? 👜',     m:{ar:'أختك',   s:'Okht',  e:'ak'}, f:{ar:'أختِك',  s:'Okht',  e:'ik'} }
+];
+const tr = x => x.s + x.e;
+const dots = n => Array.from({length:n},(_,k)=>k);
+let G;
+
+/* ---------- home ---------- */
+const BANNER = `<svg viewBox="0 0 400 230" role="img" aria-label="A man on the teal side and a woman on the pink side">
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22B9BE"/><stop offset="1" stop-color="#0B6B73"/></linearGradient>
+<linearGradient id="p" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5C97"/><stop offset="1" stop-color="#B8195A"/></linearGradient></defs>
+<polygon points="0,0 218,0 182,230 0,230" fill="url(#t)"/><polygon points="218,0 400,0 400,230 182,230" fill="url(#p)"/>
+<g fill="#fff" opacity=".13"><circle cx="30" cy="190" r="46"/><circle cx="130" cy="30" r="22"/><circle cx="370" cy="200" r="52"/><circle cx="290" cy="34" r="20"/></g>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".25"><circle cx="60" cy="120" r="80"/><circle cx="340" cy="110" r="80"/></g>
+${avatar('brother','x="18" y="58" width="168" height="168"')}${avatar('sister','x="214" y="58" width="168" height="168"')}
+<text x="22" y="52" fill="#fff" style="font:800 44px Outfit,sans-serif">-ak</text>
+<text x="378" y="52" fill="#fff" text-anchor="end" style="font:800 44px Outfit,sans-serif">-ik</text>
+<circle cx="200" cy="118" r="25" fill="#FFF8F2" stroke="#1E2A3C" stroke-width="3"/><text x="200" y="126" text-anchor="middle" fill="#1E2A3C" style="font:800 22px Outfit,sans-serif">or</text>
+</svg>`;
+function home(){
+  const best = store.get('akik-best');
+  app.innerHTML = `<div class="banner">${BANNER}</div>
+  <header class="hero"><h1><span class="a">Ak</span> or <span class="i">Ik</span></h1><p>Same word, different ending. Talk to him or to her, and get it right.</p></header>
+  <div class="duo"><div class="m"><b>-ak</b><small>to a man</small>${ar('أختك')}</div><div class="f"><b>-ik</b><small>to a woman</small>${ar('أختِك')}</div></div>
+  <div class="cta"><button class="btn" id="go">Play</button><span>${best?`Best: ${best} / 8`:'8 quick rounds · under 2 minutes'}</span></div>`;
+  $('#go').onclick = start;
+  window.scrollTo(0,0);
+}
+
+/* ---------- game ---------- */
+function start(){
+  const combos = [];
+  WORDS.forEach(w => { combos.push({w, g:'m'}); combos.push({w, g:'f'}); });
+  const men = shuffle(MEN), women = shuffle(WOMEN); let mi=0, wi=0;
+  G = { q: shuffle(combos).map(c => ({...c, p: c.g==='m' ? men[mi++ % 4] : women[wi++ % 4]})), i:0, streak:0, best:0, right:0, marks:[], missed:[], locked:false };
+  ask();
+}
+function bar(){
+  return `<div class="top"><div class="dots">${dots(G.q.length).map(k=>`<i class="${G.marks[k]===1?'ok':G.marks[k]===0?'no':k===G.i?'now':''}"></i>`).join('')}</div>
+  <div class="streak ${G.streak>=3?'hot':''}" id="streak">${G.streak>=3?'✨ ':''}x${G.streak}</div></div>`;
+}
+function ask(){
+  const q = G.q[G.i];
+  G.opts = shuffle([{g:'m',x:q.w.m},{g:'f',x:q.w.f}]);
+  app.innerHTML = `${bar()}<section class="card">
+    <div class="who"><div class="face" style="background:${q.p.bg}">${avatar(q.p.k)}</div><div><b>${q.p.n}</b><small>You’re texting ${q.p.n}</small></div></div>
+    <div class="bubble">${q.w.text.replace('{}','<span class="blank" id="blank">؟</span>')}<span class="cue">= ${q.w.en}</span></div>
+    <div class="opts">${G.opts.map((o,i)=>`<button class="opt ${o.g}" data-i="${i}">${ar(o.x.ar)}<small>${o.x.s}${o.x.e}</small></button>`).join('')}</div>
+    <div id="react"></div></section><div id="fb"></div>`;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(+b.dataset.i));
+  window.scrollTo(0,0);
+}
+function choose(i){
+  if (G.locked) return; G.locked = true;
+  const q = G.q[G.i], o = G.opts[i], ok = o.g===q.g, last = G.i===G.q.length-1;
+  document.querySelectorAll('.opt').forEach((b,k)=>{
+    const x = G.opts[k]; b.disabled = true; b.classList.add('shown');
+    b.querySelector('small').innerHTML = `${x.x.s}<u>${x.x.e}</u>`;
+    b.insertAdjacentHTML('beforeend', `<span class="tag">${x.g==='m'?'for him':'for her'}</span>`);
+    if (x.g===q.g) b.classList.add('right'); else if (k===i) b.classList.add('wrong');
+  });
+  const bl = $('#blank'); bl.textContent = o.x.ar; bl.classList.add(ok?'good':'bad');
+  if (ok){ G.streak++; G.best=Math.max(G.best,G.streak); G.right++; G.marks[G.i]=1; burst(document.querySelectorAll('.opt')[i], 22); }
+  else { G.streak=0; G.marks[G.i]=0; G.missed.push(q.w.en); }
+  const dts = document.querySelectorAll('.dots i'); dts[G.i].className = ok?'ok':'no';
+  const st = $('#streak'); st.className = 'streak'+(G.streak>=3?' hot':''); st.textContent = (G.streak>=3?'✨ ':'')+'x'+G.streak;
+  const him = q.g==='m';
+  const good = ['Aww, thank you! 💕','Perfect, that sounded so natural!','You really said that like a local 😍'];
+  const bad  = [`Um… that one sounds like it’s for ${him?'a woman':'a man'}? 😅`,'Close! Check who you’re talking to 👀'];
+  $('#react').innerHTML = `<div class="react ${q.g}"><div class="face" style="background:${q.p.bg}">${avatar(q.p.k)}</div><div class="b">${ok?pick1(good):pick1(bad)}</div></div>`;
+  const right = q.w[q.g], ext = q.w.vowel ? ' Words that already end in a vowel just add -k for him and -ki for her.' : '';
+  $('#fb').innerHTML = `<div class="note" role="status"><h3>${ok?(G.streak>=3?'On a roll! Streak x'+G.streak:'Correct'):'Not quite'}</h3>
+    <p>${q.p.n} is ${him?'a man, so use the -ak form':'a woman, so use the -ik form'}.${ext}</p>
+    <div class="row2"><span class="said">${ar(right.ar)} ${right.s}${right.e}</span><span style="display:flex;gap:8px">${canSpeak?'<button class="btn soft sm" id="say">Hear it</button>':''}<button class="btn sm" id="next">${last?'See my result':'Next'}</button></span></div></div>`;
+  if (canSpeak) $('#say').onclick = () => speak(right.ar);
+  $('#next').onclick = next; $('#next').focus({preventScroll:true});
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function next(){ G.locked=false; G.i++; if (G.i>=G.q.length) finish(); else ask(); }
+
+function finish(){
+  const n = G.right, tot = G.q.length;
+  const [rank, line] = n>=8 ? ['Fluent in both','Not one slip. You can talk to anyone in the family.'] : n>=6 ? ['Smooth talker','Almost there. Just keep an eye on who’s on the other end.'] : ['Worth another round','The pattern is simple once it clicks. Teal for him, pink for her.'];
+  const prev = +(store.get('akik-best')||0); if (n>prev) store.set('akik-best', n);
+  app.innerHTML = `<div class="end"><section class="card endc">
+    <div class="cap">Your result</div><div class="rank">${rank}</div><p style="color:var(--muted);margin:8px 0 0">${line}</p>
+    <div class="big"><div><b>${n}/${tot}</b><small>correct</small></div><div><b>x${G.best}</b><small>best streak</small></div></div>
+    <div class="matrix"><div class="h m">Him (-ak)</div><div class="h e">English</div><div class="h f">Her (-ik)</div>
+    ${WORDS.map(w=>{ const ms = G.missed.includes(w.en)?' miss':''; return `<div class="c m${ms}">${ar(w.m.ar)}<small>${tr(w.m)}</small></div><div class="c e${ms}">${w.en}</div><div class="c f${ms}">${ar(w.f.ar)}<small>${tr(w.f)}</small></div>`; }).join('')}</div>
+    ${G.missed.length?'<div class="hint">Rows outlined in red are the ones to review.</div>':''}
+    <div class="acts"><button class="btn" id="again">Play again</button></div></section></div>`;
+  $('#again').onclick = start;
+  window.scrollTo(0,0);
+  if (n>=6) burst(null, 110);
+}
+
+/* ---------- confetti ---------- */
+function burst(from, count){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#confetti'), x = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  let ox = cv.width/2, oy = cv.height*.3;
+  if (from){ const r = from.getBoundingClientRect(); ox = r.left + r.width/2; oy = r.top + r.height/2; }
+  const cols = ['#12A0A6','#E8397B','#FFD27A','#FFFFFF','#5FE0E3'];
+  const ps = Array.from({length:count},()=>({x:from?ox:Math.random()*cv.width,y:from?oy:-10-Math.random()*200,vx:(Math.random()-.5)*(from?8:3),vy:from?-3-Math.random()*5:2+Math.random()*3,s:4+Math.random()*6,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0; const max=from?60:220;
+  (function f(){ x.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=from?.25:.02; p.a+=p.va; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle=p.c; x.fillRect(-p.s,-p.s/2,p.s*2,p.s); x.restore(); });
+    if (++t<max) requestAnimationFrame(f); else x.clearRect(0,0,cv.width,cv.height); })();
+}
+document.addEventListener('keydown', e => {
+  if (!G || !app.querySelector('.opts')) return;
+  const n = parseInt(e.key,10);
+  if ((n===1||n===2) && !G.locked){ const b = document.querySelector(`.opt[data-i="${n-1}"]`); if (b) b.click(); }
+  else if (e.key==='Enter' && G.locked){ const nx=$('#next'); if (nx && document.activeElement!==nx) nx.click(); }
+});
+home();
+</script>
+
+</body></html>
